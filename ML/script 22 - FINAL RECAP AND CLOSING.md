@@ -88,7 +88,7 @@ First attempt-la correct result varalainaalum parava illa. Mistakes varum. Model
 
 Adhellam learning process-oda oru part dhaan.
 
-**And one more important thing before we finish!**
+And one more important thing before we finish!
 
 Bot Academy-la indha course-ah complete pannunga.
 
