@@ -4634,7 +4634,16 @@ Show Python as the project language and a clean development workspace; display J
 
 **ON-SCREEN ACTION:**
 
-Reveal NumPy with arrays/numerical calculations, Pandas with a tabular dataset, and Matplotlib with a chart.
+1. Open a clean Jupyter Notebook cell.
+2. When the narrator says `"First, NumPy"`, slowly type `import numpy as np` and show an array icon beside it.
+3. When the narrator says `"Next, Pandas"`, type `import pandas as pd` on the next line and show a clean tabular dataset icon beside it.
+
+**ON-SCREEN CODE:**
+
+```python
+import numpy as np
+import pandas as pd
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4657,7 +4666,16 @@ Reveal NumPy with arrays/numerical calculations, Pandas with a tabular dataset, 
 
 **ON-SCREEN ACTION:**
 
-Show Scikit-learn alongside preprocessing, model training and evaluation; then show Streamlit as the interface framework.
+1. Continue in the same Jupyter Notebook cell.
+2. When `"Next, Matplotlib"` is spoken, type `import matplotlib.pyplot as plt` and show a small chart icon.
+3. When `"Next, Scikit-learn"` is spoken, type `import sklearn` (or `from sklearn.model_selection import train_test_split`) and highlight preprocessing, training, and evaluation icons.
+
+**ON-SCREEN CODE:**
+
+```python
+import matplotlib.pyplot as plt
+import sklearn
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4678,7 +4696,14 @@ Show Scikit-learn alongside preprocessing, model training and evaluation; then s
 
 **ON-SCREEN ACTION:**
 
-Finish with the project environment and library names together; avoid displaying invented installation commands or versions.
+1. When `"Finally, application build panna Streamlit use pannalaam"` is spoken, type `import streamlit as st` in the cell.
+2. Display all five core imports together, then show the Jupyter Notebook and Visual Studio Code logos as the development environments.
+
+**ON-SCREEN CODE:**
+
+```python
+import streamlit as st
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4724,7 +4749,15 @@ Show a public house-sales dataset being sourced from an open dataset platform su
 
 **ON-SCREEN ACTION:**
 
-Open a table where each row represents one house and columns represent house size, bedrooms, bathrooms, location, age and selling price.
+1. In a new notebook cell, slowly type `df = pd.read_csv("house_prices.csv")` followed by `df.head()`.
+2. Run the cell and reveal the output table below it, where each row is one house and columns are `size_sqft`, `bedrooms`, `bathrooms`, `location`, `house_age`, and `selling_price`.
+
+**ON-SCREEN CODE:**
+
+```python
+df = pd.read_csv("house_prices.csv")
+df.head()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4770,7 +4803,14 @@ Highlight selling price as the target value and the remaining house details as i
 
 **ON-SCREEN ACTION:**
 
-Show the dataset dimensions—row count and column count—being inspected before any modeling.
+1. When `"First, dataset-la total-ah evlo rows and columns irukku-nu check pannanum"` is spoken, type `df.shape` in a notebook cell and run it.
+2. Highlight the output `(rows, columns)` below the cell to show dataset dimensions before any modeling.
+
+**ON-SCREEN CODE:**
+
+```python
+df.shape
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4793,7 +4833,15 @@ Show the dataset dimensions—row count and column count—being inspected befor
 
 **ON-SCREEN ACTION:**
 
-Reveal column data types, distinguishing numerical fields such as house size and selling price from categorical location values.
+1. When `"Next, each column-oda data type enna-nu paakkanum"` is spoken, type `df.info()` and run it; highlight `int64`/`float64` for numerical fields (`size_sqft`, `selling_price`) and `object` for categorical `location`.
+2. When `"Next, missing values irukkaa-nu check pannanum"` is spoken, type `df.isnull().sum()` in the next cell and highlight any missing counts in `bedrooms` and `location`.
+
+**ON-SCREEN CODE:**
+
+```python
+df.info()
+df.isnull().sum()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4839,7 +4887,14 @@ Highlight missing entries in bedroom and location columns as examples of incompl
 
 **ON-SCREEN ACTION:**
 
-Display summary statistics for numerical columns: mean, median, minimum, maximum and standard deviation.
+1. When `"Next, numerical columns-oda basic statistics analyze pannalaam"` is spoken, type `df.describe()` and run the cell.
+2. Highlight `mean`, `50%` (median), `min`, `max`, and `std` rows in the output table in sync with the narration.
+
+**ON-SCREEN CODE:**
+
+```python
+df.describe()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4858,7 +4913,15 @@ Display summary statistics for numerical columns: mean, median, minimum, maximum
 
 **ON-SCREEN ACTION:**
 
-Plot a house-size distribution with a histogram and a house-size-versus-price scatter plot; reveal the relationship without claiming size is the only price driver.
+1. When `"Histogram use panni house prices epdi distributed-ah irukku-nu paakkalaam"` is spoken, type `plt.hist(df["selling_price"])` and show the price distribution histogram appearing below.
+2. When `"Scatter plot use panni house size and house price-kku idaiyila relationship irukkaa-nu analyze pannalaam"` is spoken, type `plt.scatter(df["size_sqft"], df["selling_price"])` and show the scatter plot appearing without claiming size is the only price driver.
+
+**ON-SCREEN CODE:**
+
+```python
+plt.hist(df["selling_price"])
+plt.scatter(df["size_sqft"], df["selling_price"])
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4904,7 +4967,14 @@ Show raw house records with missing values, duplicates, inconsistent formats and
 
 **ON-SCREEN ACTION:**
 
-Zoom into missing house-size values; show mean or median imputation as possible choices and note that the reason for missingness should be understood.
+1. When `"mean or median use panni fill pannalaam"` is spoken, zoom into missing `size_sqft` cells in the table, then type the imputation line in the notebook.
+2. Animate the missing cells filling cleanly with the median value, and note that the reason for missingness should be understood.
+
+**ON-SCREEN CODE:**
+
+```python
+df["size_sqft"] = df["size_sqft"].fillna(df["size_sqft"].median())
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4927,7 +4997,14 @@ Zoom into missing house-size values; show mean or median imputation as possible 
 
 **ON-SCREEN ACTION:**
 
-Highlight a repeated house record and remove the duplicate row; keep the original and cleaned table side by side.
+1. Highlight a repeated house record in the dataset table.
+2. When `"duplicate records identify panni remove pannalaam"` is spoken, type `df = df.drop_duplicates()` and animate the duplicate row disappearing, keeping the cleaned table visible.
+
+**ON-SCREEN CODE:**
+
+```python
+df = df.drop_duplicates()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4973,7 +5050,14 @@ Show the example price range of 50 lakhs to 2 crores and a 500-crore record; fla
 
 **ON-SCREEN ACTION:**
 
-Convert text locations such as Chennai, Bangalore and Hyderabad into numerical representations using an encoding step; show One-Hot Encoding as one option.
+1. Highlight the text values `Chennai`, `Bangalore`, `Hyderabad` in the `location` column.
+2. Type `df = pd.get_dummies(df, columns=["location"])` and animate the single `location` column expanding into binary `0` / `1` columns.
+
+**ON-SCREEN CODE:**
+
+```python
+df = pd.get_dummies(df, columns=["location"])
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -4996,7 +5080,15 @@ Convert text locations such as Chennai, Bangalore and Hyderabad into numerical r
 
 **ON-SCREEN ACTION:**
 
-Compare house size in thousands with house age in single digits; apply a scaling transformation and label Standardization/Normalization as possible techniques.
+1. Compare `size_sqft` (values in thousands) with `house_age` (single-digit values).
+2. Type `from sklearn.preprocessing import StandardScaler` and `scaler = StandardScaler()`, showing both features rescaled onto a comparable scale.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5019,7 +5111,15 @@ Compare house size in thousands with house age in single digits; apply a scaling
 
 **ON-SCREEN ACTION:**
 
-Split the data before fitting preprocessing statistics; fit means, medians, scaling parameters and encoders on training data only, then apply the learned transformations to validation/test data.
+1. Visually split the data before fitting preprocessing statistics.
+2. Type `X_train_scaled = scaler.fit_transform(X_train)` and highlight `fit_transform` learning parameters from `X_train` only; then type `X_test_scaled = scaler.transform(X_test)` to show only `transform` is applied to test/validation data.
+
+**ON-SCREEN CODE:**
+
+```python
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5086,7 +5186,15 @@ Show the full dataset being separated into Training, Validation and Testing part
 
 **ON-SCREEN ACTION:**
 
-Use the stated 10,000-record example: show 8,000 records assigned to training and 2,000 to testing.
+1. Use the stated 10,000-record example: show 8,000 records assigned to training and 2,000 to testing.
+2. In the notebook, type `from sklearn.model_selection import train_test_split` and `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)`, highlighting `test_size=0.2` (20% = 2,000 records).
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5174,7 +5282,15 @@ Label the task as Regression because the target is a continuous house-price valu
 
 **ON-SCREEN ACTION:**
 
-Show Linear Regression fitting a straight-line relationship between house features and price; keep it as a candidate rather than a guaranteed best model.
+1. When `"First, Linear Regression"` is spoken, type `from sklearn.linear_model import LinearRegression` and `model = LinearRegression()`.
+2. Show Linear Regression fitting a straight-line relationship between house features and price; keep it as a candidate rather than a guaranteed best model.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5197,7 +5313,15 @@ Show Linear Regression fitting a straight-line relationship between house featur
 
 **ON-SCREEN ACTION:**
 
-Show a Decision Tree Regressor splitting records by feature conditions and producing a numerical output.
+1. When `"Next, Decision Tree Regressor"` is spoken, type `from sklearn.tree import DecisionTreeRegressor` and `tree_model = DecisionTreeRegressor()`.
+2. Show a Decision Tree Regressor splitting records by feature conditions and producing a numerical output.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.tree import DecisionTreeRegressor
+tree_model = DecisionTreeRegressor()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5220,7 +5344,15 @@ Show a Decision Tree Regressor splitting records by feature conditions and produ
 
 **ON-SCREEN ACTION:**
 
-Show a Random Forest Regressor as multiple decision trees whose predictions are combined into a final result.
+1. Type `from sklearn.ensemble import RandomForestRegressor` and `rf_model = RandomForestRegressor()`.
+2. Show a Random Forest Regressor as multiple decision trees whose predictions are combined into a final result.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.ensemble import RandomForestRegressor
+rf_model = RandomForestRegressor()
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5243,7 +5375,14 @@ Show a Random Forest Regressor as multiple decision trees whose predictions are 
 
 **ON-SCREEN ACTION:**
 
-Show Scikit-learn's fit() step receiving training features and corresponding target prices; visually separate X features from y target.
+1. When `"fit() method use panni model train pannalaam"` is spoken, slowly type `model.fit(X_train_scaled, y_train)` in the notebook cell.
+2. Visually separate `X_train_scaled` (input features) and `y_train` (target prices) flowing into `.fit()`.
+
+**ON-SCREEN CODE:**
+
+```python
+model.fit(X_train_scaled, y_train)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5310,7 +5449,14 @@ Animate the model learning relationships among the training examples, such as si
 
 **ON-SCREEN ACTION:**
 
-Show the model predicting prices for held-out examples and compare each predicted value with its actual selling price.
+1. Type `y_pred = model.predict(X_test_scaled)` to generate predictions on held-out examples.
+2. Compare each predicted value in `y_pred` with its actual selling price in `y_test`.
+
+**ON-SCREEN CODE:**
+
+```python
+y_pred = model.predict(X_test_scaled)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5333,7 +5479,15 @@ Show the model predicting prices for held-out examples and compare each predicte
 
 **ON-SCREEN ACTION:**
 
-Use the stated example: actual price 70 lakhs, predicted price 75 lakhs, absolute error 5 lakhs; then aggregate absolute errors into MAE.
+1. Use the stated example: actual price 70 lakhs, predicted price 75 lakhs, absolute error 5 lakhs; then aggregate absolute errors into MAE.
+2. Type `from sklearn.metrics import mean_absolute_error` and `mae = mean_absolute_error(y_test, y_pred)`.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.metrics import mean_absolute_error
+mae = mean_absolute_error(y_test, y_pred)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5356,7 +5510,15 @@ Use the stated example: actual price 70 lakhs, predicted price 75 lakhs, absolut
 
 **ON-SCREEN ACTION:**
 
-Display MSE as squared prediction errors averaged across examples; visually emphasize that larger errors receive greater weight after squaring.
+1. Display MSE as squared prediction errors averaged across examples; visually emphasize that larger errors receive greater weight after squaring.
+2. Type `from sklearn.metrics import mean_squared_error` and `mse = mean_squared_error(y_test, y_pred)`.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.metrics import mean_squared_error
+mse = mean_squared_error(y_test, y_pred)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5379,7 +5541,15 @@ Display MSE as squared prediction errors averaged across examples; visually emph
 
 **ON-SCREEN ACTION:**
 
-Show R-squared as a measure of how much target variation the model explains; label higher values as often indicating a better fit, not a standalone selection rule.
+1. Show R-squared as a measure of how much target variation the model explains; label higher values as often indicating a better fit, not a standalone selection rule.
+2. Type `from sklearn.metrics import r2_score` and `r2 = r2_score(y_test, y_pred)`.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.metrics import r2_score
+r2 = r2_score(y_test, y_pred)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5444,7 +5614,17 @@ Show a trained model being serialized to a file with Joblib; label it as a saved
 
 **ON-SCREEN ACTION:**
 
-Animate the application loading the saved model file at startup and reusing it for new user inputs.
+1. When `"Python-la Joblib maadhiri libraries use panni..."` is spoken, type `import joblib`.
+2. When `"trained model-ah oru file-ah save pannuvom"` is spoken, type `joblib.dump(model, "house_price_model.pkl")` and show the saved `.pkl` file appearing in the project folder.
+3. When `"Application start aagumbodhu andha file-ah load pannalaam"` is spoken, type `loaded_model = joblib.load("house_price_model.pkl")` and animate the application loading it at startup.
+
+**ON-SCREEN CODE:**
+
+```python
+import joblib
+joblib.dump(model, "house_price_model.pkl")
+loaded_model = joblib.load("house_price_model.pkl")
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5490,7 +5670,21 @@ Show the preprocessing steps beside the model; demonstrate why the same encoding
 
 **ON-SCREEN ACTION:**
 
-Build a Scikit-learn Pipeline containing preprocessing and the model, then save the combined pipeline for consistent inference.
+1. When `"Scikit-learn-la preprocessing and model-ah combine panni Pipeline create pannalaam"` is spoken, build the `Pipeline` code block step by step, showing `preprocessor` and `model` combined.
+2. When `"Pipeline save panninaa..."` is spoken, type `joblib.dump(pipeline, "house_price_pipeline.pkl")` so preprocessing and prediction stay consistent.
+3. Show a `requirements.txt` icon beside the saved file to represent documenting library versions and dependencies.
+
+**ON-SCREEN CODE:**
+
+```python
+from sklearn.pipeline import Pipeline
+
+pipeline = Pipeline([
+    ("preprocessor", preprocessor),
+    ("model", RandomForestRegressor())
+])
+joblib.dump(pipeline, "house_price_pipeline.pkl")
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5513,7 +5707,19 @@ Build a Scikit-learn Pipeline containing preprocessing and the model, then save 
 
 **ON-SCREEN ACTION:**
 
-Show a Streamlit page with input controls for house size, bedrooms, bathrooms, location and house age.
+1. Open a new file named `app.py` in Visual Studio Code alongside an empty Streamlit browser preview on the right.
+2. Slowly type `import streamlit as st`, `import joblib`, `pipeline = joblib.load("house_price_pipeline.pkl")`, and `st.title("House Price Prediction System")`.
+3. Show the title appearing immediately in the Streamlit browser preview on the right.
+
+**ON-SCREEN CODE:**
+
+```python
+import streamlit as st
+import joblib
+
+pipeline = joblib.load("house_price_pipeline.pkl")
+st.title("House Price Prediction System")
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5536,7 +5742,15 @@ Show a Streamlit page with input controls for house size, bedrooms, bathrooms, l
 
 **ON-SCREEN ACTION:**
 
-Animate the user filling the controls and pressing the Predict Price button; keep the UI labels aligned with the source's inputs.
+1. When `"House size enter panna oru number input"` is spoken, type `size = st.number_input("House Size (sq ft)", min_value=100)` in `app.py` and show the House Size input box appearing live in the Streamlit UI.
+2. When `"Bedrooms select panna oru input"` is spoken, type `bedrooms = st.number_input("Bedrooms", min_value=1, step=1)` and show the Bedrooms input appearing below it.
+
+**ON-SCREEN CODE:**
+
+```python
+size = st.number_input("House Size (sq ft)", min_value=100)
+bedrooms = st.number_input("Bedrooms", min_value=1, step=1)
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5559,7 +5773,18 @@ Animate the user filling the controls and pressing the Predict Price button; kee
 
 **ON-SCREEN ACTION:**
 
-Route the collected values through the saved preprocessing pipeline before sending them to the trained model.
+1. Type `bathrooms = st.number_input("Bathrooms", min_value=1, step=1)`, `location = st.selectbox("Location", ["Chennai", "Bangalore", "Hyderabad"])`, and `age = st.number_input("House Age (years)", min_value=0, step=1)` in sync with each spoken input.
+2. When `"Predict Price button click panninaa"` is spoken, type `if st.button("Predict Price"):` and show the button appearing in the Streamlit UI.
+
+**ON-SCREEN CODE:**
+
+```python
+bathrooms = st.number_input("Bathrooms", min_value=1, step=1)
+location = st.selectbox("Location", ["Chennai", "Bangalore", "Hyderabad"])
+age = st.number_input("House Age (years)", min_value=0, step=1)
+
+if st.button("Predict Price"):
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5582,7 +5807,18 @@ Route the collected values through the saved preprocessing pipeline before sendi
 
 **ON-SCREEN ACTION:**
 
-Display the model's predicted price on the application screen; label it as an estimate generated from the entered details.
+1. Inside the `if st.button("Predict Price"):` block, type `input_data = pd.DataFrame([[size, bedrooms, bathrooms, location, age]], columns=["size_sqft", "bedrooms", "bathrooms", "location", "house_age"])`.
+2. Type `prediction = pipeline.predict(input_data)` and `st.success(f"Estimated Price: ₹{prediction[0]:.2f} Lakhs")`.
+3. Animate the data flowing through the pipeline and the estimated price appearing in the Streamlit browser preview.
+
+**ON-SCREEN CODE:**
+
+```python
+    input_data = pd.DataFrame([[size, bedrooms, bathrooms, location, age]],
+                              columns=["size_sqft", "bedrooms", "bathrooms", "location", "house_age"])
+    prediction = pipeline.predict(input_data)
+    st.success(f"Estimated Price: ₹{prediction[0]:.2f} Lakhs")
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5647,7 +5883,15 @@ Show valid house details being entered and a prediction being returned successfu
 
 **ON-SCREEN ACTION:**
 
-Enter a negative house size and show validation blocking the invalid value with an error message.
+1. Enter a negative house size in the Streamlit UI and show validation blocking the invalid value with an error message.
+2. Briefly reveal the validation check in `app.py`: `if size <= 0: st.error("Please enter a valid house size.")`.
+
+**ON-SCREEN CODE:**
+
+```python
+if size <= 0:
+    st.error("Please enter a valid house size.")
+```
 
 **EDIT / TIMING NOTES:**
 
@@ -5693,7 +5937,14 @@ Leave the house-size field empty and show a clear missing-input message; show th
 
 **ON-SCREEN ACTION:**
 
-Show the local Streamlit application running on a developer's computer, then package the code, model, dependencies and configuration for deployment.
+1. Show the terminal running `streamlit run app.py` on the developer's computer.
+2. Package the project folder containing `app.py`, `house_price_pipeline.pkl`, and `requirements.txt` for deployment.
+
+**ON-SCREEN CODE:**
+
+```bash
+streamlit run app.py
+```
 
 **EDIT / TIMING NOTES:**
 
